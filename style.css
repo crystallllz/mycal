@@ -1,3 +1,6 @@
+/* ==========================================================================
+   1. RESET & DASAR LAYOUT
+   ========================================================================== */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -14,13 +17,16 @@ body {
   min-height: 100vh;
 }
 
-/* Frame iPhone 15 (393x852) Presisi */
+/* ==========================================================================
+   2. FRAME UTAMA (Spesifikasi iPhone 15: 393px x 852px)
+   ========================================================================== */
 .calculator {
   width: 100%;
   max-width: 393px; 
   min-height: 100vh;
   min-height: 100svh; 
   background-color: #F5EFEB;
+  /* Jarak atas 64px mengamankan konten dari Dynamic Island iPhone 15 */
   padding: 64px 20px 44px; 
   display: flex;
   flex-direction: column;
@@ -28,8 +34,10 @@ body {
   gap: 32px; 
   -webkit-user-select: none;
   user-select: none;
+  position: relative;
 }
 
+/* Tampilan khusus ketika dibuka di Desktop / Layar Besar */
 @media (min-width: 450px) {
   .calculator {
     min-height: 852px; 
@@ -38,7 +46,9 @@ body {
   }
 }
 
-/* Area layar angka di atas */
+/* ==========================================================================
+   3. AREA LAYAR ANGKA (DISPLAY)
+   ========================================================================== */
 .display-area {
   flex: 1;
   display: flex;
@@ -47,6 +57,8 @@ body {
   align-items: flex-end;
   padding: 0 8px 8px;
   overflow: hidden;
+  /* PERBAIKAN: Mencegah area layar memblokir klik pada tombol di bawahnya */
+  pointer-events: none; 
 }
 
 .history {
@@ -56,6 +68,7 @@ body {
   margin-bottom: 6px;
   word-break: break-all;
   text-align: right;
+  pointer-events: auto;
 }
 
 #display {
@@ -68,17 +81,23 @@ body {
   font-weight: 400;
   text-align: right;
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.12);
+  pointer-events: auto;
 }
 
-/* Grid 4 kolom dengan jarak renggang vertikal yang pas */
+/* ==========================================================================
+   4. AREA TOMBOL (KEYPAD GRID)
+   ========================================================================== */
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   column-gap: 10px;
   row-gap: 16px; 
+  /* PERBAIKAN: Mengangkat seluruh area tombol ke lapisan terdepan */
+  position: relative;
+  z-index: 10;
 }
 
-/* PERBAIKAN: Tombol lingkaran dioptimalkan untuk responsivitas klik iOS */
+/* Elemen tombol lingkaran */
 .btn {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -90,21 +109,27 @@ body {
   cursor: pointer;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
   transition: transform 0.05s ease, filter 0.1s ease;
-  /* Memaksa Safari mengenali elemen sebagai tombol interaktif instan */
+  /* PERBAIKAN: Menghilangkan delay klik 300ms di Safari mobile */
   touch-action: manipulation; 
+  /* PERBAIKAN: Memastikan tiap tombol mandiri menerima sensor ketukan */
+  position: relative;
+  z-index: 12;
 }
 
+/* Mencegah elemen ikon SVG di dalam tombol mengganggu target klik */
 .btn svg {
-  pointer-events: none; /* Mencegah SVG menahan target klik */
+  pointer-events: none; 
 }
 
-/* Efek penekanan instan yang aktif di Safari Mobile */
+/* Efek saat tombol ditekan/di-klik */
 .btn:active {
   transform: scale(0.92);
   filter: brightness(0.85);
 }
 
-/* Palet warna dari desain Figma */
+/* ==========================================================================
+   5. PALET WARNA TOMBOL (FIGMA ORIGINAL)
+   ========================================================================== */
 .btn-dark {
   background-color: #2F4156;
 }
