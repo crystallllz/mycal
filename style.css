@@ -14,26 +14,25 @@ body {
   min-height: 100vh;
 }
 
-/* PERBAIKAN TINGGI: Menyesuaikan padding atas untuk safe-area/Dynamic Island & merenggangkan layout vertikal */
+/* Frame iPhone 15 (393x852) Presisi */
 .calculator {
   width: 100%;
-  max-width: 393px; /* Sesuai dengan lebar viewport iPhone 15 */
+  max-width: 393px; 
   min-height: 100vh;
   min-height: 100svh; 
   background-color: #F5EFEB;
-  padding: 60px 20px 44px; /* Diubah dari 24px 20px 36px agar lebih tinggi dan pas */
+  padding: 64px 20px 44px; 
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 32px; /* Diperbesar dari 24px memberi ruang seimbang antara layar angka & tombol */
+  gap: 32px; 
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* PERBAIKAN: Tinggi proporsional tampilan desktop/layar besar */
 @media (min-width: 450px) {
   .calculator {
-    min-height: 852px; /* Sesuai tinggi aspek rasio asli iPhone 15 */
+    min-height: 852px; 
     border-radius: 48px;
     box-shadow: 0 24px 50px rgba(47, 65, 86, 0.18);
   }
@@ -71,15 +70,15 @@ body {
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.12);
 }
 
-/* PERBAIKAN TINGGI GRID: Menambah jarak baris vertikal antar tombol */
+/* Grid 4 kolom dengan jarak renggang vertikal yang pas */
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   column-gap: 10px;
-  row-gap: 16px; /* Diperluas dari 10px agar susunan tombol lebih tinggi */
+  row-gap: 16px; 
 }
 
-/* Tombol lingkaran dengan efek bayangan figma */
+/* PERBAIKAN: Tombol lingkaran dioptimalkan untuk responsivitas klik iOS */
 .btn {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -89,23 +88,23 @@ body {
   justify-content: center;
   align-items: center;
   cursor: pointer;
-  box-shadow: 
-    0 4px 4px rgba(0, 0, 0, 0.25),
-    inset 0 4px 4px rgba(0, 0, 0, 0.25);
-  transition: transform 0.1s ease, filter 0.15s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.05s ease, filter 0.1s ease;
+  /* Memaksa Safari mengenali elemen sebagai tombol interaktif instan */
   touch-action: manipulation; 
 }
 
 .btn svg {
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.2));
+  pointer-events: none; /* Mencegah SVG menahan target klik */
 }
 
+/* Efek penekanan instan yang aktif di Safari Mobile */
 .btn:active {
-  transform: scale(0.94);
-  filter: brightness(0.95);
+  transform: scale(0.92);
+  filter: brightness(0.85);
 }
 
-/* Palet warna asli dari desain Figma */
+/* Palet warna dari desain Figma */
 .btn-dark {
   background-color: #2F4156;
 }
@@ -120,7 +119,6 @@ body {
 
 .btn-text-c {
   color: #C8D9E6;
-  font-size: 46px;
+  font-size: 44px;
   font-weight: 400;
-  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }

@@ -5,13 +5,11 @@ let currentInput = '0';
 let shouldReset = false;
 
 function updateDisplay() {
-  // Mengubah * menjadi ×, / menjadi ÷, dan . menjadi , saat tampil di layar
   display.value = currentInput
     .replace(/\*/g, '×')
     .replace(/\//g, '÷')
     .replace(/\./g, ',');
 
-  // Mengecilkan ukuran font otomatis jika angka panjang agar pas di iPhone 15
   if (currentInput.length > 10) {
     display.style.fontSize = '38px';
   } else if (currentInput.length > 7) {
@@ -76,11 +74,9 @@ function deleteLast() {
   updateDisplay();
 }
 
-// Mengubah tanda +/- khusus untuk angka terakhir yang sedang diketik
 function toggleSign() {
   if (currentInput === '0' || currentInput === 'Error') return;
 
-  // Cari posisi operator terakhir (+, -, *, /) yang bukan di awal teks
   const operatorMatch = currentInput.match(/[\+\-\*\/](?=[^\+\-\*\/]*$)/);
 
   if (!operatorMatch) {
@@ -104,7 +100,6 @@ function toggleSign() {
   updateDisplay();
 }
 
-// Menghitung persentase dari angka terakhir atau total ekspresi
 function applyPercent() {
   if (currentInput === 'Error') return;
   try {
@@ -122,11 +117,9 @@ function applyPercent() {
   }
 }
 
-// Melakukan perhitungan total ekspresi matematika
 function calculate() {
   if (currentInput === 'Error') return;
   try {
-    // Format tampilan riwayat menggunakan simbol tradisional sebelum di-eval
     const formatHistory = currentInput
       .replace(/\*/g, '×')
       .replace(/\//g, '÷')

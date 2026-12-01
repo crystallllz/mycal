@@ -2,17 +2,14 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Kalkulator - iPhone 15</title>
-
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Kalkulator">
-  <!-- Ikon umum untuk Android, Chrome, dan tablet -->
   <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,17 +22,17 @@
     <div class="keypad">
       <!-- Baris 1 -->
       <button class="btn btn-dark" onclick="deleteLast()" aria-label="Backspace">
-        <svg width="36" height="30" viewBox="0 0 42 36" fill="none">
+        <svg width="34" height="28" viewBox="0 0 42 36" fill="none">
           <path d="M35.91 36C39.96 36 42 33.99 42 29.94V6.06C42 2.01 39.96 0 35.91 0H19.07C16.8 0 14.85 0.59 13.26 2.29L1.84 14.26C0.58 15.57 0 16.74 0 17.97C0 19.18 0.56 20.38 1.84 21.69L13.28 33.59C14.89 35.28 16.82 35.98 19.09 35.98L35.91 36ZM35.88 32.85H19.03C17.56 32.85 16.65 32.5 15.62 31.44L4.26 19.61C3.6 18.93 3.41 18.46 3.41 17.97C3.41 17.46 3.62 16.99 4.26 16.31L15.6 4.44C16.61 3.4 17.56 3.15 19.01 3.15H35.87C37.81 3.15 38.88 4.18 38.88 6.22V29.78C38.88 31.82 37.81 32.85 35.87 32.85M31.01 26.01C31.84 26.01 32.52 25.34 32.52 24.52C32.52 24.11 32.35 23.76 32.06 23.47L26.63 17.97L32.06 12.49C32.35 12.2 32.52 11.83 32.52 11.44C32.52 10.6 31.82 9.89 31.01 9.89C30.62 9.89 30.25 10.07 29.96 10.36L24.54 15.86L19.09 10.36C18.8 10.07 18.45 9.89 18.04 9.89C17.23 9.89 16.53 10.6 16.53 11.44C16.53 11.83 16.71 12.2 17 12.49L22.42 17.97L17 23.47C16.71 23.76 16.53 24.11 16.53 24.52C16.53 25.34 17.21 26.01 18.04 26.01C18.47 26.01 18.8 25.87 19.07 25.6L24.54 20.06L29.98 25.6C30.25 25.87 30.6 26.01 31.01 26.01Z" fill="#C8D9E6"/>
         </svg>
       </button>
       <button class="btn btn-dark btn-text-c" onclick="clearDisplay()">C</button>
       <button class="btn btn-dark" onclick="applyPercent()" aria-label="Persen">
-        <svg width="38" height="38" viewBox="0 0 46 46" fill="none">
-          <path d="M38.65 7.35C39.32 8.03 39.32 9.22 38.65 9.9L9.9 38.65C9.22 39.32 8.03 39.32 7.35 38.65C6.68 37.97 6.68 36.78 7.35 36.1L36.1 7.35C36.78 6.68 37.97 6.68 38.65 7.35ZM12.94 17.25C10.56 17.25 8.63 15.32 8.63 12.94&amp;8.63 10.56 10.56 8.63 12.94 8.63C15.32 8.63 17.25 10.56 17.25 12.94C17.25 15.32 15.32 17.25 12.94 17.25ZM12.94 20.13C16.91 20.13 20.13 16.91 20.13 12.94C20.13 8.97 16.91 5.75 12.94 5.75C8.97 5.75 5.75 8.97 5.75 12.94C5.75 16.91 8.97 20.13 12.94 20.13ZM33.06 37.38C30.68 37.38 28.75 35.44 28.75 33.06C28.75 30.68 30.68 28.75 33.06 28.75C35.44 28.75 37.38 30.68 37.38 33.06C37.38 35.44 35.44 37.38 33.06 37.38ZM33.06 40.25C37.03 40.25 40.25 37.03 40.25 33.06C40.25 29.09 37.03 25.88 33.06 25.88C29.09 25.88 25.88 29.09 25.88 33.06C25.88 37.03 29.09 40.25 33.06 40.25Z" fill="#C8D9E6"/>
+        <svg width="34" height="34" viewBox="0 0 46 46" fill="none">
+          <path d="M38.65 7.35C39.32 8.03 39.32 9.22 38.65 9.9L9.9 38.65C9.22 39.32 8.03 39.32 7.35 38.65C6.68 37.97 6.68 36.78 7.35 36.1L36.1 7.35C36.78 6.68 37.97 6.68 38.65 7.35ZM12.94 17.25C10.56 17.25 8.63 15.32 8.63 12.94C8.63 10.56 10.56 8.63 12.94 8.63C15.32 8.63 17.25 10.56 17.25 12.94C17.25 15.32 15.32 17.25 12.94 17.25ZM12.94 20.13C16.91 20.13 20.13 16.91 20.13 12.94C20.13 8.97 16.91 5.75 12.94 5.75C8.97 5.75 5.75 8.97 5.75 12.94C5.75 16.91 8.97 20.13 12.94 20.13ZM33.06 37.38C30.68 37.38 28.75 35.44 28.75 33.06C28.75 30.68 30.68 28.75 33.06 28.75C35.44 28.75 37.38 30.68 37.38 33.06C37.38 35.44 35.44 37.38 33.06 37.38ZM33.06 40.25C37.03 40.25 40.25 37.03 40.25 33.06C40.25 29.09 37.03 25.88 33.06 25.88C29.09 25.88 25.88 29.09 25.88 33.06C25.88 37.03 29.09 40.25 33.06 40.25Z" fill="#C8D9E6"/>
         </svg>
       </button>
-           <!-- Tombol Bagi dengan Lambang ÷ Tebal Presisi -->
+      <!-- PERBAIKAN: Ikon ÷ Desain Baru Lebih Tebal dan Jelas -->
       <button class="btn btn-blue" onclick="appendOperator('/')" aria-label="Bagi">
         <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
           <rect x="5" y="17.5" width="30" height="5" rx="2.5" fill="#2F4156"/>
@@ -44,92 +41,91 @@
         </svg>
       </button>
 
-
       <!-- Baris 2 -->
       <button class="btn btn-pink" onclick="appendNumber('7')" aria-label="7">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M17 8.5H34L25.5 42.5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M17 8.5H34L25.5 42.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendNumber('8')" aria-label="8">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M25.5 23.38C20.81 23.38 17 19.57 17 14.88C17 10.18 20.81 6.38 25.5 6.38C30.19 6.38 34 10.18 34 14.88C34 19.57 30.19 23.38 25.5 23.38ZM25.5 23.38C19.63 23.38 14.88 28.13 14.88 34C14.88 39.87 19.63 44.63 25.5 44.63C31.37 44.63 36.13 39.87 36.13 34C36.13 28.13 31.37 23.38 25.5 23.38Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M25.5 23.38C20.81 23.38 17 19.57 17 14.88C17 10.18 20.81 6.38 25.5 6.38C30.19 6.38 34 10.18 34 14.88C34 19.57 30.19 23.38 25.5 23.38ZM25.5 23.38C19.63 23.38 14.88 28.13 14.88 34C14.88 39.87 19.63 44.63 25.5 44.63C31.37 44.63 36.13 39.87 36.13 34C36.13 28.13 31.37 23.38 25.5 23.38Z" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendNumber('9')" aria-label="9">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M17 36.13C17 40.82 20.81 44.63 25.5 44.63C30.19 44.63 34 40.82 34 36.13V14.88M34 14.88C34 10.18 30.19 6.38 25.5 6.38C20.81 6.38 17 10.18 17 14.88C17 19.57 20.81 23.38 25.5 23.38C30.19 23.38 34 19.57 34 14.88Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M17 36.13C17 40.82 20.81 44.63 25.5 44.63C30.19 44.63 34 40.82 34 36.13V14.88M34 14.88C34 10.18 30.19 6.38 25.5 6.38C20.81 6.38 17 10.18 17 14.88C17 19.57 20.81 23.38 25.5 23.38C30.19 23.38 34 19.57 34 14.88Z" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-blue" onclick="appendOperator('*')" aria-label="Kali">
-        <svg width="32" height="32" viewBox="0 0 39 39" fill="none">
+        <svg width="30" height="30" viewBox="0 0 39 39" fill="none">
           <path d="M6 6L33 33M33 6L6 33" stroke="#2F4156" stroke-width="5.5" stroke-linecap="round"/>
         </svg>
       </button>
 
       <!-- Baris 3 -->
       <button class="btn btn-pink" onclick="appendNumber('4')" aria-label="4">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M31.88 42.5V8.5L14.88 34H36.13" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M31.88 42.5V8.5L14.88 34H36.13" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendNumber('5')" aria-label="5">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M34 8.5H17V23.38H25.5C31.37 23.38 36.13 28.13 36.13 34C36.13 39.87 31.37 44.63 25.5 44.63C19.63 44.63 14.88 39.87 14.88 34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M34 8.5H17V23.38H25.5C31.37 23.38 36.13 28.13 36.13 34C36.13 39.87 31.37 44.63 25.5 44.63C19.63 44.63 14.88 39.87 14.88 34" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendNumber('6')" aria-label="6">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M34 14.88C34 10.18 30.19 6.38 25.5 6.38C20.81 6.38 17 10.18 17 14.88V36.13M17 36.13C17 40.82 20.81 44.63 25.5 44.63C30.19 44.63 34 40.82 34 36.13C34 31.43 30.19 27.63 25.5 27.63C20.81 27.63 17 31.43 17 36.13Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M34 14.88C34 10.18 30.19 6.38 25.5 6.38C20.81 6.38 17 10.18 17 14.88V36.13M17 36.13C17 40.82 20.81 44.63 25.5 44.63C30.19 44.63 34 40.82 34 36.13C34 31.43 30.19 27.63 25.5 27.63C20.81 27.63 17 31.43 17 36.13Z" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-blue" onclick="appendOperator('-')" aria-label="Kurang">
-        <svg width="32" height="4" viewBox="0 0 36 4" fill="none">
+        <svg width="30" height="4" viewBox="0 0 36 4" fill="none">
           <rect width="36" height="4" rx="2" fill="#2F4156"/>
         </svg>
       </button>
 
       <!-- Baris 4 -->
       <button class="btn btn-pink" onclick="appendNumber('1')" aria-label="1">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M17 19.13L27.63 8.5V42.5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M17 19.13L27.63 8.5V42.5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendNumber('2')" aria-label="2">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M17 14.88C17 10.18 20.81 6.38 25.5 6.38C30.19 6.38 34 10.18 34 14.88C34 21.25 29.75 23.38 25.5 29.75L17 42.5H34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M17 14.88C17 10.18 20.81 6.38 25.5 6.38C30.19 6.38 34 10.18 34 14.88C34 21.25 29.75 23.38 25.5 29.75L17 42.5H34" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendNumber('3')" aria-label="3">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M17 14.88C17 10.18 20.81 6.38 25.5 6.38C30.19 6.38 34 10.18 34 14.88C34 19.57 30.19 23.38 25.5 23.38C31.37 23.38 36.13 28.13 36.13 34C36.13 39.87 31.37 44.63 25.5 44.63C19.63 44.63 14.88 39.87 14.88 34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M17 14.88C17 10.18 20.81 6.38 25.5 6.38C30.19 6.38 34 10.18 34 14.88C34 19.57 30.19 23.38 25.5 23.38C31.37 23.38 36.13 28.13 36.13 34C36.13 39.87 31.37 44.63 25.5 44.63C19.63 44.63 14.88 39.87 14.88 34" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-blue" onclick="appendOperator('+')" aria-label="Tambah">
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none">
           <path d="M20 5V35M5 20H35" stroke="#2F4156" stroke-width="5" stroke-linecap="round"/>
         </svg>
       </button>
 
       <!-- Baris 5 -->
       <button class="btn btn-pink" onclick="toggleSign()" aria-label="Plus Minus">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M22.31 14.07H5.78M45.2 36.44H29.88M14.07 5.82V22.31M44.54 6.48L6.46 44.54" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M22.31 14.07H5.78M45.2 36.44H29.88M14.07 5.82V22.31M44.54 6.48L6.46 44.54" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendNumber('0')" aria-label="0">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M25.5 6.38C20.81 6.38 17 10.18 17 14.88V36.13C17 40.82 20.81 44.63 25.5 44.63C30.19 44.63 34 40.82 34 36.13V14.88C34 10.18 30.19 6.38 25.5 6.38Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M25.5 6.38C20.81 6.38 17 10.18 17 14.88V36.13C17 40.82 20.81 44.63 25.5 44.63C30.19 44.63 34 40.82 34 36.13V14.88C34 10.18 30.19 6.38 25.5 6.38Z" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-pink" onclick="appendDecimal()" aria-label="Koma">
-        <svg width="42" height="42" viewBox="0 0 51 51" fill="none">
-          <path d="M27.63 26C27.63 30.25 25.5 34.5 23.38 36.63" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
+        <svg width="34" height="34" viewBox="0 0 51 51" fill="none">
+          <path d="M27.63 26C27.63 30.25 25.5 34.5 23.38 36.63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#2F4156"/>
           <circle cx="25.5" cy="26" r="4.25" fill="#2F4156"/>
         </svg>
       </button>
       <button class="btn btn-blue" onclick="calculate()" aria-label="Sama Dengan">
-        <svg width="44" height="44" viewBox="0 0 55 55" fill="none">
+        <svg width="36" height="36" viewBox="0 0 55 55" fill="none">
           <rect x="11.5" y="18.3" width="32" height="4.6" rx="2.3" fill="#2F4156"/>
           <rect x="11.5" y="32.1" width="32" height="4.6" rx="2.3" fill="#2F4156"/>
         </svg>
@@ -137,3 +133,6 @@
     </div>
   </main>
 
+  <script src="script.js"></script>
+</body>
+</html>
