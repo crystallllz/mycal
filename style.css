@@ -27,7 +27,7 @@ body {
   min-height: 100svh; 
   background-color: #F5EFEB;
   /* Jarak atas 64px mengamankan konten dari Dynamic Island iPhone 15 */
-  padding: 64px 20px 44px; 
+  padding: 0px 0px 0px; 
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
