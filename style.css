@@ -7,35 +7,50 @@
   padding: 0;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-tap-highlight-color: transparent;
-}
-
 body {
-  background-color: #F5EFEB6;
+  background-color: #F5EFEB; /* Ubah warna background body agar menyatu */
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Mencegah halaman bisa di-scroll */
 }
 
 /* ==========================================================================
-   2. FRAME UTAMA (Spesifikasi iPhone 15: 393px x 852px)
+   2. FRAME UTAMA (Fullscreen Mode)
    ========================================================================== */
 .calculator {
-  width: 100%;
-  max-width: 393px; 
-  min-height: 100vh;
-  min-height: 100svh; 
+  width: 100vw; /* Memaksa lebar 100% dari lebar layar browser */
+  max-width: 100%; /* Menghapus batasan 393px agar bisa meluas penuh */
+  height: 100vh; /* Memaksa tinggi penuh layar */
+  height: 100svh; /* Solusi Safari iOS agar tidak terpotong toolbar bawah */
+  
   background-color: #F5EFEB;
-  /* Jarak atas 64px mengamankan konten dari Dynamic Island iPhone 15 */
-  padding: 0px 0px 0px; 
+  
+  /* Memberikan sedikit jarak aman di tepi dalam agar tombol tidak menempel ke pinggir kaca HP */
+  padding: 40px 16px 24px; 
+  
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 32px; 
+  gap: 24px; 
   -webkit-user-select: none;
   user-select: none;
   position: relative;
 }
+
+/* Matikan efek kotak mockup desktop agar di laptop pun dia ikut fullscreen */
+@media (min-width: 450px) {
+  .calculator {
+    min-height: 100vh;
+    border-radius: 0px; /* Menghapus lengkungan sudut */
+    box-shadow: none; /* Menghapus bayangan */
+  }
+}
+
 
 /* Tampilan khusus ketika dibuka di Desktop / Layar Besar */
 @media (min-width: 450px) {
