@@ -18,7 +18,7 @@ body {
 }
 
 /* ==========================================================================
-   2. FRAME UTAMA (Spesifikasi iPhone 15: 393px x 852px)
+   2. FRAME UTAMA (Spesifikasi iPhone 15: 393px x 880px)
    ========================================================================== */
 .calculator {
   width: 100%;
@@ -40,7 +40,7 @@ body {
 /* Tampilan khusus ketika dibuka di Desktop / Layar Besar */
 @media (min-width: 450px) {
   .calculator {
-    min-height: 852px; 
+    min-height: 880px; 
     border-radius: 48px;
     box-shadow: 0 24px 50px rgba(47, 65, 86, 0.18);
   }
