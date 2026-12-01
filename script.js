@@ -76,7 +76,7 @@ function deleteLast() {
   updateDisplay();
 }
 
-// PERBAIKAN: Mengubah tanda +/- khusus untuk angka terakhir yang sedang diketik
+// Mengubah tanda +/- khusus untuk angka terakhir yang sedang diketik
 function toggleSign() {
   if (currentInput === '0' || currentInput === 'Error') return;
 
@@ -84,14 +84,12 @@ function toggleSign() {
   const operatorMatch = currentInput.match(/[\+\-\*\/](?=[^\+\-\*\/]*$)/);
 
   if (!operatorMatch) {
-    // Jika tidak ada operator lain, balikkan tanda seluruh string
     if (currentInput.startsWith('-')) {
       currentInput = currentInput.slice(1);
     } else {
       currentInput = '-' + currentInput;
     }
   } else {
-    // Jika ada operasi berjalan (misal 7+5), balikkan angka terakhirnya saja
     const lastOperatorIndex = operatorMatch.index;
     const beforeOperator = currentInput.slice(0, lastOperatorIndex + 1);
     let afterOperator = currentInput.slice(lastOperatorIndex + 1);
@@ -106,11 +104,17 @@ function toggleSign() {
   updateDisplay();
 }
 
+// Menghitung persentase dari angka terakhir atau total ekspresi
 function applyPercent() {
   if (currentInput === 'Error') return;
   try {
-    const val = eval(currentInput) / 100;
-    currentInput = String(parseFloat(val.toFixed(10)));
+    const result = eval(currentInput);
+    if (isNaN(result) || !isFinite(result)) {
+      currentInput = 'Error';
+    } else {
+      const val = result / 100;
+      currentInput = String(parseFloat(val.toFixed(10)));
+    }
     updateDisplay();
   } catch {
     currentInput = 'Error';
@@ -118,10 +122,11 @@ function applyPercent() {
   }
 }
 
+// Melakukan perhitungan total ekspresi matematika
 function calculate() {
   if (currentInput === 'Error') return;
   try {
-    // PERBAIKAN: Format riwayat menggunakan teks layar yang ramah pengguna sebelum eval mengubah nilainya
+    // Format tampilan riwayat menggunakan simbol tradisional sebelum di-eval
     const formatHistory = currentInput
       .replace(/\*/g, '×')
       .replace(/\//g, '÷')
@@ -129,7 +134,7 @@ function calculate() {
 
     const result = eval(currentInput);
     
-    if (!isFinite(result)) {
+    if (!isFinite(result) || isNaN(result)) {
       currentInput = 'Error';
     } else {
       history.textContent = formatHistory + ' =';

@@ -14,28 +14,26 @@ body {
   min-height: 100vh;
 }
 
-/* PERBAIKAN: Frame iPhone 15 (393x852) yang responsif */
+/* PERBAIKAN TINGGI: Menyesuaikan padding atas untuk safe-area/Dynamic Island & merenggangkan layout vertikal */
 .calculator {
   width: 100%;
-  max-width: 393px; /* Sudah sesuai dengan lebar viewport iPhone 15 */
-  /* Gunakan svh (Small Viewport Height) khusus untuk Safari mobile */
+  max-width: 393px; /* Sesuai dengan lebar viewport iPhone 15 */
   min-height: 100vh;
   min-height: 100svh; 
   background-color: #F5EFEB;
-  padding: 24px 20px 36px;
+  padding: 60px 20px 44px; /* Diubah dari 24px 20px 36px agar lebih tinggi dan pas */
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 24px;
-  /* Memastikan tidak ada seleksi teks yang menahan fungsi klik */
+  gap: 32px; /* Diperbesar dari 24px memberi ruang seimbang antara layar angka & tombol */
   -webkit-user-select: none;
   user-select: none;
 }
 
-/* PERBAIKAN: Disesuaikan untuk tampilan desktop/layar besar agar proporsional dengan tinggi iPhone 15 (852px) */
+/* PERBAIKAN: Tinggi proporsional tampilan desktop/layar besar */
 @media (min-width: 450px) {
   .calculator {
-    min-height: 852px; /* Diubah dari 840px ke 852px sesuai tinggi asli iPhone 15 */
+    min-height: 852px; /* Sesuai tinggi aspek rasio asli iPhone 15 */
     border-radius: 48px;
     box-shadow: 0 24px 50px rgba(47, 65, 86, 0.18);
   }
@@ -73,14 +71,15 @@ body {
   text-shadow: 0 4px 4px rgba(0, 0, 0, 0.12);
 }
 
-/* Grid 4 kolom dengan jarak 10px (sesuai posisi 20, 113, 206, 299 di Figma) */
+/* PERBAIKAN TINGGI GRID: Menambah jarak baris vertikal antar tombol */
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  column-gap: 10px;
+  row-gap: 16px; /* Diperluas dari 10px agar susunan tombol lebih tinggi */
 }
 
-/* Tombol lingkaran 83x83 dengan drop shadow & inner shadow Figma */
+/* Tombol lingkaran dengan efek bayangan figma */
 .btn {
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -94,7 +93,6 @@ body {
     0 4px 4px rgba(0, 0, 0, 0.25),
     inset 0 4px 4px rgba(0, 0, 0, 0.25);
   transition: transform 0.1s ease, filter 0.15s ease;
-  /* TAMBAHAN: Memastikan Safari tahu ini adalah elemen interaktif */
   touch-action: manipulation; 
 }
 
